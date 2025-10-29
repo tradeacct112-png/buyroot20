@@ -1,0 +1,125 @@
+âš ï¸ Critical Issues
+1. Performance Bottlenecks ⭐⭐
+python# PROBLEM: Excessive GUI updates
+self.root.after(100, self._update_unified_ticker_cards)  # 10x/sec is overkill
+
+# PROBLEM: Chart redraws on every update
+self.single_canvas.draw()  # Full matplotlib redraw is expensive
+
+# PROBLEM: Nested loops in spike detection
+for idx, row in df.iterrows():  # Pandas antipattern - use vectorization
+Fix Recommendations:
+
+Reduce update frequency to 2-5s
+Use draw_idle() instead of draw()
+Vectorize spike detection with NumPy
+Implement dirty flag pattern for conditional updates
+
+2. Memory Leaks ⭐⭐⭐
+python# PROBLEM: Unbounded history growth
+self.spike_history: deque = deque(maxlen=10000)  # But 1000 in day trading mode
+
+# PROBLEM: No cleanup of old positions
+self.positions = {}  # Grows indefinitely
+
+# PROBLEM: Event handler accumulation
+self.root.bind_all("<MouseWheel>", _global_mousewheel_handler)  # Rebinds on every call
+Fix Recommendations:
+
+Add periodic cleanup for expired positions
+Implement LRU cache for spike history
+Use unbind() before rebinding event handlers
+
+3. Thread Safety ⭐⭐⭐
+python# GOOD: Lock usage
+with self.positions_lock:
+    if symbol in self.positions:
+        # ...
+
+# PROBLEM: Race condition in spike labeling
+self.pending_spikes.append(spike_entry)  # No lock initially (now fixed)
+
+# PROBLEM: Shared state across threads
+self.active_tickers = []  # Modified from multiple threads
+Fix Recommendations:
+
+Use threading.Lock() for all shared state
+Consider using queue.Queue for thread-safe communication
+Add lock acquisition logging for debugging
+
+4. Error Handling ⭐⭐⭐
+python# GOOD: Try-except with logging
+try:
+    # ... operation
+except Exception as e:
+    self.logger.error(f"Error: {e}")
+
+# PROBLEM: Swallowing exceptions
+except:
+    pass  # Silent failure - hard to debug
+
+# PROBLEM: Overly broad exception catching
+except Exception as e:  # Too generic - catch specific exceptions
+Fix Recommendations:
+
+Replace bare except: with specific exception types
+Add context managers for resource cleanup
+Implement retry logic for network operations
+
+
+ðŸ"¨ Architecture Issues
+1. God Class Antipattern ⭐⭐
+pythonclass EnhancedTradingGUI:
+    # 3000+ lines
+    # Handles: UI, trading logic, notifications, optimization, backtesting
+Fix: Split into:
+
+TradingGUI (UI only)
+TradingController (business logic)
+BacktestController
+NotificationController
+
+2. Tight Coupling ⭐⭐⭐
+python# PROBLEM: Direct dependency injection
+self.multi_ticker_manager = MultiTickerManager(
+    self.questrade_client,  # 8 constructor arguments
+    self.strategy_calculator,
+    # ...
+)
+Fix: Use dependency injection framework or builder pattern
+3. Global State ⭐⭐
+python_active_scrollable_canvas = None  # Global variable for scroll routing
+Fix: Encapsulate in a class or use context manager
+
+ðŸ§ª Testing & Validation
+Strengths:
+
+Parameter Validation: ConfigValidator with range checking
+ML Cross-Validation: Train/test splits with time-aware splitting
+Walk-Forward Optimization: Prevents look-ahead bias
+Monte Carlo Testing: Robustness validation
+
+Weaknesses:
+
+No Unit Tests: Critical for a trading system
+No Integration Tests: Multi-component interactions untested
+Manual Testing Only: No automated test suite
+
+Recommendation: Add pytest with 80%+ coverage
+
+ðŸ"' Security Concerns
+Critical:
+
+Credentials in GUI:
+
+python   self.email_password_var = tk.StringVar()  # Stored in memory
+Fix: Use OS keyring (e.g., keyring library)
+
+No API Rate Limiting:
+
+python   while self.single_ticker_active:
+       quote = self.questrade_client.get_quote(symbol)  # Unbounded
+Fix: Implement token bucket rate limiter
+
+SQL Injection Risk (if using raw SQL):
+Fix: Always use parameterized queries

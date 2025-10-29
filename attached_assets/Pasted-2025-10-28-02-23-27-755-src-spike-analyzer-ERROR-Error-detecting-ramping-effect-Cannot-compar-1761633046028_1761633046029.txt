@@ -1,0 +1,53 @@
+2025-10-28 02:23:27,755 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,755 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,774 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,774 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,795 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,796 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,815 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,815 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,842 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,843 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,862 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,863 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,881 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,881 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,895 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,895 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,914 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,914 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,934 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,935 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,956 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,956 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,975 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,975 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,994 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:27,994 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,013 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,013 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,034 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,034 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,045 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,045 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,065 - src.spike_analyzer - ERROR - Error detecting ramping effect: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:23:28,066 - src.spike_analyzer - ERROR - Error updating rolling statistics: Cannot compare tz-naive and tz-aware timestamps
+2025-10-28 02:24:58,040 - __main__ - ERROR - Backtest failed: Cannot subtract tz-naive and tz-aware datetime-like objects.
+2025-10-28 02:24:58,041 - __main__ - ERROR - Backtest error: Cannot subtract tz-naive and tz-aware datetime-like objects.
+Traceback (most recent call last):
+  File "C:\buyroot7\main.py", line 7783, in backtest_thread
+    results = engine.run_backtest(
+        symbol=symbol,
+    ...<6 lines>...
+        client=self.questrade_client # <-- 🔑 FIX: Pass the client object
+    )
+  File "C:\buyroot7\main.py", line 2364, in run_backtest
+    self.logger.info(f"Backtest complete: {results.get_metrics()['total_trades']} trades")
+                                           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\buyroot7\main.py", line 1851, in get_metrics
+    duration = (t.exit_time - t.entry_time).total_seconds() / 3600  # hours
+                ~~~~~~~~~~~~^~~~~~~~~~~~~~
+  File "timestamps.pyx", line 546, in pandas._libs.tslibs.timestamps._Timestamp.__rsub__
+  File "timestamps.pyx", line 514, in pandas._libs.tslibs.timestamps._Timestamp.__sub__
+TypeError: Cannot subtract tz-naive and tz-aware datetime-like objects.
+Press any key to continue . . .
